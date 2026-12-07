@@ -1,6 +1,41 @@
+# def find_pairs(num_string):
+
+#   numbers = num_string.split()
+#   nums = sorted(numbers, key=int)
+#   pairs = set()
+
+#   for i in range(len(nums)):
+#     for j in range(len(nums)):
+
+#       if nums[i] != nums[j] and int(nums[i]) < int(nums[j]):
+#         pair = (int(nums[i]), int(nums[j]))
+#         pairs.add(pair)
+
+  # return pairs
+
+# Alternative solution:
 def find_pairs(num_string):
-  # Write your solution here!
-  pass
+
+  numbers = num_string.split()
+  nums = sorted(numbers, key=int)
+  pairs = set()
+
+  for i in range(len(nums)):
+      for j in range(i + 1, len(nums)):
+          pair = (int(nums[i]), int(nums[j]))
+          pairs.add(pair)
+
+  return pairs
+
+# Time complexity: O(n²), where n is the number of
+# numbers in the input string.
+# Splitting takes O(n), sorting takes O(n log n),
+# and the nested loops take O(n²).
+# Therefore, O(n²) is the dominant term.
+
+# Space complexity: O(n²), because we create two
+# lists of size n and a set that can store up to
+# n(n-1)/2 unique pairs.
 
 
 # Test cases
